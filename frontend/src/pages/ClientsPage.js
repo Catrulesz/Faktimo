@@ -5,7 +5,6 @@ import api from "../api/api";
 export default function ClientsPage() {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(false);
-<<<<<<< HEAD
   const [form, setForm] = useState({ 
     name: "", 
     address: "", 
@@ -13,9 +12,6 @@ export default function ClientsPage() {
     email: "", 
     phone: "" 
   });
-=======
-  const [form, setForm] = useState({ name: "", address: "", nip: "", email: "", phone: "" });
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
   const [editingId, setEditingId] = useState(null);
 
   const fetchClients = async () => {
@@ -26,7 +22,6 @@ export default function ClientsPage() {
     } catch (err) {
       console.error(err);
       alert("Błąd pobierania klientów");
-<<<<<<< HEAD
     } finally { 
       setLoading(false); 
     }
@@ -38,14 +33,6 @@ export default function ClientsPage() {
 
   const handleChange = (e) => 
     setForm({ ...form, [e.target.name]: e.target.value });
-=======
-    } finally { setLoading(false); }
-  };
-
-  useEffect(() => { fetchClients(); }, []);
-
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
 
   const handleAdd = async (e) => {
     e.preventDefault();
@@ -53,10 +40,7 @@ export default function ClientsPage() {
       await api.post("/clients/add_client", form);
       setForm({ name: "", address: "", nip: "", email: "", phone: "" });
       fetchClients();
-<<<<<<< HEAD
       alert("Klient dodany pomyślnie!");
-=======
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
     } catch (err) {
       console.error(err);
       alert(err.response?.data?.error || "Błąd dodawania klienta");
@@ -65,7 +49,6 @@ export default function ClientsPage() {
 
   const startEdit = (c) => {
     setEditingId(c.client_id);
-<<<<<<< HEAD
     setForm({ 
       name: c.name || "", 
       address: c.address || "", 
@@ -73,9 +56,6 @@ export default function ClientsPage() {
       email: c.email || "", 
       phone: c.phone || "" 
     });
-=======
-    setForm({ name: c.name || "", address: c.address || "", nip: c.nip || "", email: c.email || "", phone: c.phone || "" });
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
   };
 
   const handleUpdate = async (e) => {
@@ -86,10 +66,7 @@ export default function ClientsPage() {
       setEditingId(null);
       setForm({ name: "", address: "", nip: "", email: "", phone: "" });
       fetchClients();
-<<<<<<< HEAD
       alert("Klient zaktualizowany pomyślnie!");
-=======
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
     } catch (err) {
       console.error(err);
       alert(err.response?.data?.error || "Błąd aktualizacji klienta");
@@ -102,17 +79,13 @@ export default function ClientsPage() {
     try {
       await api.delete(`/clients/delete_client/${id}`);
       fetchClients();
-<<<<<<< HEAD
       alert("Klient usunięty pomyślnie!");
-=======
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
     } catch (err) {
       console.error(err);
       alert(err.response?.data?.error || "Błąd usuwania");
     }
   };
 
-<<<<<<< HEAD
   const cancelEdit = () => {
     setEditingId(null);
     setForm({ name: "", address: "", nip: "", email: "", phone: "" });
@@ -342,40 +315,6 @@ export default function ClientsPage() {
                     >
                       Usuń
                     </button>
-=======
-  return (
-    <div>
-      <h2>Klienci</h2>
-      <section style={{ marginBottom: 20 }}>
-        <h3>{editingId ? "Edytuj klienta" : "Dodaj klienta"}</h3>
-        <form onSubmit={editingId ? handleUpdate : handleAdd}>
-          <input name="name" placeholder="Nazwa" value={form.name} onChange={handleChange} required />
-          <input name="address" placeholder="Adres" value={form.address} onChange={handleChange} />
-          <input name="nip" placeholder="NIP" value={form.nip} onChange={handleChange} />
-          <input name="email" placeholder="Email" value={form.email} onChange={handleChange} />
-          <input name="phone" placeholder="Telefon" value={form.phone} onChange={handleChange} />
-          <button type="submit">{editingId ? "Zapisz" : "Dodaj"}</button>
-          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ name: "", address: "", nip: "", email: "", phone: "" }); }}>Anuluj</button>}
-        </form>
-      </section>
-
-      <section>
-        <h3>Lista</h3>
-        {loading ? <p>Ładowanie...</p> : (
-          <table>
-            <thead><tr><th>ID</th><th>Nazwa</th><th>Adres</th><th>Email</th><th>NIP</th><th>Akcje</th></tr></thead>
-            <tbody>
-              {clients.map(c => (
-                <tr key={c.client_id}>
-                  <td>{c.client_id}</td>
-                  <td>{c.name}</td>
-                  <td>{c.address}</td>
-                  <td>{c.email}</td>
-                  <td>{c.nip}</td>
-                  <td>
-                    <button onClick={() => startEdit(c)}>Edytuj</button>
-                    <button onClick={() => handleDelete(c.client_id)}>Usuń</button>
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
                   </td>
                 </tr>
               ))}
@@ -385,8 +324,4 @@ export default function ClientsPage() {
       </section>
     </div>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc

@@ -1,7 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-<<<<<<< HEAD
 function DashboardPage() {
   const navigate = useNavigate();
 
@@ -35,25 +34,10 @@ function DashboardPage() {
   return (
     <div style={{ padding: 20, maxWidth: 1200, margin: "0 auto" }}>
       {/* LOGO */}
-=======
-
-function DashboardPage() {
-  const navigate = useNavigate();
-
-  return (
-    <div>
-     
-      <h1 style={{ textAlign: "center", marginTop: "40px" }}>Panel główny</h1>
-      <p style={{ textAlign: "center" }}>
-        Wybierz moduł, który chcesz otworzyć:
-      </p>
-
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
       <div
         style={{
           display: "flex",
           justifyContent: "center",
-<<<<<<< HEAD
           marginTop: 40,
           marginBottom: 50,
         }}
@@ -190,22 +174,9 @@ function DashboardPage() {
             </div>
           </div>
         ))}
-=======
-          gap: "20px",
-          marginTop: "30px",
-        }}
-      >
-        <button onClick={() => navigate("/documents")}>Dokumenty</button>
-        <button onClick={() => navigate("/invoicing")}>Fakturowanie</button>
-        <button onClick={() => navigate("/reports")}>Raporty</button>
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
       </div>
     </div>
   );
 }
 
-<<<<<<< HEAD
 export default DashboardPage;
-=======
-export default DashboardPage;
->>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc

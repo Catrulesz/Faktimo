@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from app.extensions import db
+
 from app.models.invoice_item import InvoiceItem
 
 invoice_items_bp = Blueprint("invoice_items", __name__, url_prefix="/invoice_items")
