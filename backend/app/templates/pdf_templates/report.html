@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Raport Finansowy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #6600cc;
+            text-align: center;
+        }
+        .info {
+            margin: 20px 0;
+        }
+        .info p {
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #6600cc;
+            color: white;
+        }
+        .summary {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>RAPORT FINANSOWY</h1>
+    
+    <div class="info">
+        <p><strong>Okres:</strong> {{ report.period_start }} - {{ report.period_end }}</p>
+        <p><strong>Wygenerowano:</strong> {{ report.generated_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>Utworzyl:</strong> {{ report.user.username }}</p>
+    </div>
+    
+    <h2>Faktury w okresie</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Lp</th>
+                <th>Numer faktury</th>
+                <th>Data wystawienia</th>
+                <th>Klient</th>
+                <th>Kwota brutto</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+  {% for invoice in invoices %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ invoice.invoice_number }}</td>
+    <td>{{ invoice.issue_date }}</td>
+    <td>{{ invoice.client.name }}</td>
+    <td>{{ "%.2f"|format(invoice.total_amount) }} PLN</td>
+    <td>
+      {% if invoice.status == 'draft' %}Projekt
+      {% elif invoice.status == 'sent' %}Wyslana
+      {% elif invoice.status == 'paid' %}Oplacona
+      {% elif invoice.status == 'overdue' %}Zalegla
+      {% else %}{{ invoice.status }}
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+    </table>
+    
+    <div class="summary">
+        <p>Suma przychodow: {{ "%.2f"|format(report.total_income) }} PLN</p>
+        <p>Suma VAT: {{ "%.2f"|format(report.total_vat) }} PLN</p>
+    </div>
+</body>
+</html>

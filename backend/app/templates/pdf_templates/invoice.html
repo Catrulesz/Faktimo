@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice {{ invoice.invoice_number }}</title>
+
+    <style>
+        body {
+            font-family: Helvetica;
+            font-size: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 6px;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        .right {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Invoice {{ invoice.invoice_number }}</h1>
+
+<div class="section">
+    <strong>Seller:</strong><br>
+    {{ invoice.user.username }}
+</div>
+
+<div class="section">
+    <strong>Client:</strong><br>
+    {{ invoice.client.name }}
+</div>
+
+<div class="section">
+    <strong>Issue date:</strong> {{ invoice.issue_date }}<br>
+    <strong>Due date:</strong> {{ invoice.due_date }}<br>
+    <strong>Status:</strong> {{ invoice.status }}
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Invoice number</th>
+            <th class="right">Total amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ invoice.invoice_number }}</td>
+            <td class="right">{{ "%.2f"|format(invoice.total_amount) }}</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
