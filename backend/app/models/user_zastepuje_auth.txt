@@ -1,0 +1,3 @@
+Poniewaz auth (logowanie, autoryzacja) nie przechowuje zadnych nowych danych.
+Wszystko operuje na modelu user.py
+A model to reprezentacja danych.

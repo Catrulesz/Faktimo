@@ -18,6 +18,7 @@ class Invoice(db.Model):
     user = db.relationship('User', backref=db.backref('invoices', lazy=True))
     document = db.relationship('Document', backref='invoice_doc', uselist=False)
 
+<<<<<<< HEAD
     # RELACJA Z POZYCJAMI
     items = db.relationship(
         "InvoiceItem",
@@ -31,3 +32,7 @@ class Invoice(db.Model):
 
     def __repr__(self):
         return f'<Invoice {self.invoice_number} - {self.status}>'
+=======
+    def __repr__(self):
+        return f'<Invoice {self.invoice_number} - {self.status}>'
+>>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc

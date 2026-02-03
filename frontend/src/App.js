@@ -14,15 +14,21 @@ import ReportsPage from "./pages/ReportsPage";
 
 import Navbar from "./components/Navbar";
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
 function App() {
     return (
         <Router>
             <AuthProvider>
+<<<<<<< HEAD
 
                 
 
+=======
+>>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
                 <Navbar />
 
                 <Routes>

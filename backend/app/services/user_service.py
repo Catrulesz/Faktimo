@@ -34,7 +34,11 @@ def register_user(username, email, password, role="Pracownik"):
 
 def get_all_users():
     """Zwraca listę wszystkich użytkowników z bazy"""
+<<<<<<< HEAD
     return User.query.all()
     
 def get_user_by_id(user_id):
     return User.query.get(user_id)
+=======
+    return User.query.all()
+>>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc

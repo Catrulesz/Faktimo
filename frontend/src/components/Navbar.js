@@ -21,6 +21,10 @@ export default function Navbar() {
         }}>
             <div style={{ display: "flex", gap: "15px" }}>
                 <Link to="/dashboard" style={{ color: "white", textDecoration: "none" }}>Dashboard</Link>
+<<<<<<< HEAD
+=======
+                <Link to="/users" style={{ color: "white", textDecoration: "none" }}>Użytkownicy</Link>
+>>>>>>> 772be3c2be16fe4760680f9c4a6f87c6331609cc
                 <Link to="/clients" style={{ color: "white", textDecoration: "none" }}>Klienci</Link>
                 <Link to="/documents" style={{ color: "white", textDecoration: "none" }}>Dokumenty</Link>
                 <Link to="/invoicing" style={{ color: "white", textDecoration: "none" }}>Faktury</Link>
